@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diventa tester di stormo-sync</title>
+<meta name="description" content="Lascia la tua email per provare stormo-sync prima di tutti.">
+<meta property="og:title" content="Diventa tester di stormo-sync">
+<meta property="og:description" content="Lascia la tua email per provare l’app prima di tutti.">
+<meta name="theme-color" content="#0B1220">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #0B1220;
+    color: #F4F1EA;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+  a { color: inherit; }
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20vh 24px 48px;
+  }
+  .brand { font-weight: 700; font-size: 15px; letter-spacing: .1em; color: #9AA6BC; margin: 0 0 32px; }
+  h1 { font-size: 36px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; }
+  p.lead { color: #B6C0D2; margin: 0 0 32px; font-size: 17px; }
+  form { display: flex; flex-direction: column; gap: 12px; }
+  label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  input[type=email] {
+    font: inherit; font-size: 17px; color: #F4F1EA;
+    background: #131C2E; border: 1.5px solid #34435F; border-radius: 10px;
+    padding: 0 16px; height: 52px; width: 100%;
+  }
+  input[type=email]::placeholder { color: #7D8AA3; }
+  button {
+    font: inherit; font-size: 17px; font-weight: 600; color: #0B1220;
+    background: #FF8A3D; border: 0; border-radius: 10px; height: 52px; cursor: pointer;
+  }
+  button:hover { background: #FF9C5A; }
+  button[disabled] { opacity: .6; cursor: progress; }
+  input:focus-visible, button:focus-visible, .consent input:focus-visible { outline: 3px solid #FF8A3D; outline-offset: 2px; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: #9AA6BC; margin-top: 4px; }
+  .consent input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: #FF8A3D; flex: none; }
+  .hp { position: absolute; left: -10000px; }
+  .msg { min-height: 1.5em; margin: 4px 0 0; font-size: 15px; color: #FF9B9B; }
+  .done h1 { margin-bottom: 8px; }
+  footer { text-align: center; font-size: 13px; color: #7D8AA3; padding: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="brand">STORMO-SYNC</p>
+
+  <div id="area">
+    <h1>Cerchiamo tester</h1>
+    <p class="lead">Lascia la tua email: ti scriviamo quando puoi provare l’app.</p>
+
+    <form id="f" novalidate>
+      <label class="sr" for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="La tua email" required>
+      <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="consent" for="privacy">
+        <input id="privacy" type="checkbox" required>
+        <span>Accetto l’<a href="/privacy" target="_blank" rel="noopener">informativa privacy</a></span>
+      </label>
+      <button type="submit" id="btn">Iscriviti</button>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</main>
+<footer><a href="/privacy">Privacy</a></footer>
+
+<script>
+  // Dove arrivano le iscrizioni: POST JSON { email }. Es. Formspree o una tua API.
+  const ENDPOINT = "https://formspree.io/f/YOUR_FORM_ID";
+
+  const f = document.getElementById("f");
+  const email = document.getElementById("email");
+  const privacy = document.getElementById("privacy");
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("btn");
+
+  f.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.textContent = "";
+    if (f.website.value) return;
+    const value = email.value.trim();
+    if (!value || !email.checkValidity()) { msg.textContent = "Inserisci un’email valida."; email.focus(); return; }
+    if (!privacy.checked) { msg.textContent = "Accetta l’informativa privacy per iscriverti."; privacy.focus(); return; }
+
+    btn.disabled = true; btn.textContent = "Invio…";
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ email: value, consenso_privacy: true })
+      });
+      if (!res.ok) throw new Error(res.status);
+      const area = document.getElementById("area");
+      area.className = "done";
+      area.innerHTML = '<h1 tabindex="-1">Fatto, grazie!</h1><p class="lead">Ti scriviamo a <strong></strong>.</p>';
+      area.querySelector("strong").textContent = value;
+      area.querySelector("h1").focus();
+    } catch {
+      btn.disabled = false; btn.textContent = "Iscriviti";
+      msg.textContent = "Qualcosa è andato storto. Riprova.";
+    }
+  });
+</script>
+</body>
+</html>
