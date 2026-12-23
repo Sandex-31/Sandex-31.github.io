@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diventa tester di stormo-sync</title>
-<meta name="description" content="Lascia la tua email per provare stormo-sync prima di tutti.">
+<meta name="description" content="Hai un telefono Android? Lascia l’email del tuo account Google per provare stormo-sync prima di tutti.">
 <meta property="og:title" content="Diventa tester di stormo-sync">
-<meta property="og:description" content="Lascia la tua email per provare l’app prima di tutti.">
+<meta property="og:description" content="Hai un telefono Android? Prova l’app prima di tutti.">
 <meta name="theme-color" content="#0B1220">
 <style>
   * { box-sizing: border-box; }
@@ -32,7 +32,8 @@
   h1 { font-size: 36px; line-height: 1.15; letter-spacing: -.02em; margin: 0 0 12px; }
   p.lead { color: #B6C0D2; margin: 0 0 32px; font-size: 17px; }
   form { display: flex; flex-direction: column; gap: 12px; }
-  label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  label.campo { font-weight: 600; font-size: 15px; }
+  .aiuto { margin: 0; font-size: 14px; color: #9AA6BC; }
   input[type=email] {
     font: inherit; font-size: 17px; color: #F4F1EA;
     background: #131C2E; border: 1.5px solid #34435F; border-radius: 10px;
@@ -59,12 +60,13 @@
   <p class="brand">STORMO-SYNC</p>
 
   <div id="area">
-    <h1>Cerchiamo tester</h1>
-    <p class="lead">Lascia la tua email: ti scriviamo quando puoi provare l’app.</p>
+    <h1>Cerchiamo tester Android</h1>
+    <p class="lead">Per ora il test è solo su telefoni Android. Lascia l’email del tuo account Google: ti scriviamo quando puoi provare l’app.</p>
 
     <form id="f" novalidate>
-      <label class="sr" for="email">Email</label>
-      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="La tua email" required>
+      <label class="campo" for="email">Email dell’account Google del Play Store</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="nome@gmail.com" aria-describedby="aiuto" required>
+      <p class="aiuto" id="aiuto">Con un’altra email il Play Store non ti fa scaricare l’app. Per trovare quella giusta, apri il Play Store e tocca la tua foto in alto a destra.</p>
       <div class="hp" aria-hidden="true"><input name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <label class="consent" for="privacy">
         <input id="privacy" type="checkbox" required>
